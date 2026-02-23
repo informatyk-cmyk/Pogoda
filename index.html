@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="refresh" content="600">
+<title>Pogoda - Reda</title>
+
+<style>
+body {
+    margin: 0;
+    background: transparent;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: black;
+}
+
+/* Kontener belki */
+.belka {
+    width: 2160px;
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 120px;
+    box-sizing: border-box;
+}
+
+/* Lewa strona */
+.lewa {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.temp {
+    font-size: 120px;
+    font-weight: 700;
+}
+
+.opis {
+    font-size: 48px;
+    text-transform: capitalize;
+}
+
+/* Prawa strona */
+.prawa {
+    text-align: right;
+}
+
+.miasto {
+    font-size: 54px;
+    font-weight: 600;
+}
+
+.data {
+    font-size: 42px;
+    opacity: 0.9;
+}
+
+img {
+    width: 160px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="belka">
+    <div class="lewa">
+        <div id="ikona"></div>
+        <div>
+            <div class="temp" id="temp">--°C</div>
+            <div class="opis" id="opis">Ładowanie danych...</div>
+        </div>
+    </div>
+
+    <div class="prawa">
+        <div class="miasto">Reda</div>
+        <div class="data" id="data"></div>
+    </div>
+</div>
+
+<script>
+const apiKey = "e26ad4c1769f120f6c586ea21ce7c19c";
+
+fetch(`https://api.openweathermap.org/data/2.5/weather?q=Reda,PL&units=metric&lang=pl&appid=${apiKey}`)
+.then(res => res.json())
+.then(data => {
+    document.getElementById("temp").innerText = Math.round(data.main.temp) + "°C";
+    document.getElementById("opis").innerText = data.weather[0].description;
+
+    const icon = data.weather[0].icon;
+    document.getElementById("ikona").innerHTML =
+        `<img src="https://openweathermap.org/img/wn/${icon}@4x.png">`;
+});
+
+function zegar() {
+    const now = new Date();
+    document.getElementById("data").innerText =
+        now.toLocaleDateString("pl-PL") + " | " +
+        now.toLocaleTimeString("pl-PL");
+}
+
+setInterval(zegar, 1000);
+zegar();
+</script>
+
+</body>
+</html>
